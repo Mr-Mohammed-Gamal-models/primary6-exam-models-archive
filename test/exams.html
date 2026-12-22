@@ -562,6 +562,7 @@ function showCert(name,sc,m){
  $('cdate').textContent=new Date().toLocaleDateString('en-GB');
  $('certov').style.display='block';
 }
+$('finishBtn').onclick=function(){ finish(false) };
 $('cprint').onclick=function(){ window.print() };
 $('cclose').onclick=function(){ $('certov').style.display='none' };
 
