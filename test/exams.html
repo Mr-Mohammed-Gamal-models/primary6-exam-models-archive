@@ -132,7 +132,7 @@ input.line{width:100%;border:2px solid var(--line);border-radius:12px;padding:9p
 <div class="wrap">
 
 <header class="hero" id="homeHero">
-  <div class="badge">📝</div>
+  <div class="badge" style="font-family:Inter,Arial,sans-serif;font-size:19px;font-weight:700">EN</div>
   <h1>Mr. Mohammed Gamal</h1>
   <div class="sub">الصف السادس الابتدائي &middot; اللغة الإنجليزية &middot; الترم الأول</div>
   <div class="count">15 نموذج امتحان &middot; كل نموذج ٣٠ درجة</div>
@@ -248,16 +248,16 @@ function sameSentence(a,b){ return norm(a)===norm(b) }
 function punctScore(given,model){
  var g=String(given||'').trim(), m=String(model||'').trim();
  if(!g)return {marks:0,note:'مفيش إجابة'};
- var checks=0;
- if(g.charAt(0)===g.charAt(0).toUpperCase()&&/[A-Z]/.test(g.charAt(0)))checks++;
  var mend=(m.match(/[.?!]$/)||[''])[0], gend=(g.match(/[.?!]$/)||[''])[0];
- if(gend===mend)checks++;
- var gCore=g.replace(/[.?!]/g,'').replace(/\s+/g,' ').trim();
- var mCore=m.replace(/[.?!]/g,'').replace(/\s+/g,' ').trim();
- if(gCore===mCore)checks++;
+ var stripEnd=function(x){return x.replace(/[.?!]+$/,'').trim()};
+ var gBody=stripEnd(g), mBody=stripEnd(m);
+ var checks=0, miss=[];
+ if(gend===mend)checks++; else miss.push('علامة النهاية ('+mend+')');
+ if(gBody.toLowerCase()===mBody.toLowerCase())checks++; else miss.push('الكلمات والفواصل');
+ if(gBody===mBody)checks++; else miss.push('الحروف الكبيرة');
  if(checks===3)return {marks:2,note:'كل حاجة صح'};
- if(checks===2)return {marks:1,note:'ناقص جزء صغير'};
- return {marks:0,note:'راجع الحروف الكبيرة والعلامات'};
+ if(checks===2)return {marks:1,note:'ناقص: '+miss.join(' و')};
+ return {marks:0,note:'ناقص: '+miss.join(' و')};
 }
 
 /* ================= marks ================= */
@@ -272,7 +272,7 @@ function buildGrid(){
  var g=$('mg'); g.innerHTML='';
  (window.EXAMS||[]).forEach(function(m){
   var a=document.createElement('a'); a.className='mcard'; a.href='#m'+m.id;
-  a.innerHTML='<span class="star">📘</span><b>'+m.title+'</b><span>٣٠ درجة &middot; ٤٠ دقيقة</span>';
+  a.innerHTML='<span class="star" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f3e8ff;color:#5b21b6;font-weight:700;font-size:15px;margin-bottom:2px">'+m.id+'</span><b>'+m.title+'</b><span>٣٠ درجة &middot; ٤٠ دقيقة</span>';
   a.onclick=function(e){e.preventDefault(); openExam(m.id)};
   g.appendChild(a);
  });
@@ -313,7 +313,7 @@ function render(m){
     '<div class="hint">مفيش صوت مرفق بالامتحان، فالموقع بيقرا نص الاستماع بصوت الموبايل. اسمع الأول وبعدين حل.</div>'+
     '<div id="scriptBox" class="en">'+esc(m.script)+'</div></div>';
  m.listen.forEach(function(it,i){
-  h+='<div class="q" id="q_l'+i+'"><div class="qh"><span class="qn">'+(i+1)+'</span><span class="qtext"><span class="en">'+esc(it.t)+'</span></span><span class="qm">½ درجة</span></div>'+
+  h+='<div class="q" id="q_l'+i+'"><div class="qh"><span class="qn">'+(i+1)+'</span><span class="qtext"><span class="en">'+esc(it.t)+'</span></span><span class="qm">0.5 درجة</span></div>'+
      '<div class="tf"><button data-i="'+i+'" data-v="T">T ✔ صح</button><button data-i="'+i+'" data-v="F">F ✘ غلط</button></div>'+
      '<div class="fb" id="fb_l'+i+'"></div></div>';
  });
