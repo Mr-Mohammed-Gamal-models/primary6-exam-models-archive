@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#7c3aed">
+<title>English Revision – 6th Primary | Mr. Mohammed Gamal</title>
+<meta name="description" content="Fun interactive English revision for 6th Primary, First Term – units, vocabulary, grammar practice, listening and writing. By Mr. Mohammed Gamal.">
+<style>
+:root{
+  --green:#7c3aed; --green-d:#5b21b6; --green-l:#f3e8ff; --green-mid:#d8b4fe;
+  --cream:#fff7fb; --ink:#2a1b3d; --ink-soft:#5b4a6f;
+  --sun:#ffb703; --pink:#ff6b9d; --sky:#39a0ed; --purple:#8b5cf6;
+  --card:#ffffff; --line:#e9d5ff;
+  --shadow:0 6px 0 rgba(91,33,182,.12), 0 10px 24px rgba(42,27,61,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Noto Color Emoji",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #f3e8ff 0 38%, transparent 38.5%),
+    radial-gradient(circle at 92% 4%, #ffe4f0 0 22%, transparent 22.5%),
+    radial-gradient(circle at 85% 92%, #f3e8ff 0 26%, transparent 26.5%),
+    var(--cream);
+  background-attachment:fixed;
+  line-height:1.5;
+  min-height:100vh;
+}
+.wrap{max-width:760px; margin:0 auto; padding:14px 14px 40px}
+a{color:var(--green-d)}
+.ar{font-family:"Noto Naskh Arabic","Segoe UI","Tahoma",sans-serif; direction:rtl; unicode-bidi:isolate}
+
+/* ---------- header ---------- */
+.hero{
+  background:linear-gradient(160deg,#ffffff 0%,#faf5ff 100%);
+  border:3px solid var(--green-mid);
+  border-radius:26px;
+  padding:16px 16px 14px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:""; position:absolute; inset:auto -40px -70px auto; width:180px; height:180px;
+  background:radial-gradient(circle,#ffd6e8 0 60%,transparent 62%); opacity:.7;
+}
+.brand{display:flex; align-items:center; gap:10px; position:relative}
+.brand-badge{
+  width:46px; height:46px; border-radius:16px; flex:0 0 auto;
+  background:linear-gradient(150deg,var(--green),#a855f7);
+  color:#fff; display:grid; place-items:center; font-size:24px;
+  box-shadow:0 4px 0 var(--green-d);
+}
+.brand-name{font-weight:bold; font-size:17px; letter-spacing:.2px}
+.brand-sub{font-size:12.5px; color:var(--ink-soft)}
+.hero h1{
+  font-size:25px; line-height:1.2; margin:12px 0 4px; position:relative;
+}
+.hero h1 span{color:var(--green-d)}
+.hero .tag{
+  display:inline-block; background:#fff6dc; color:#8a5b00; font-weight:bold;
+  font-size:12.5px; padding:5px 11px; border-radius:999px; border:2px solid #ffe19a;
+  margin-top:2px;
+}
+.hero .ar{font-size:13.5px; color:var(--ink-soft); margin-top:8px}
+
+/* ---------- progress ---------- */
+.progress-card{
+  margin-top:12px; background:#fff; border:3px solid var(--line); border-radius:20px;
+  padding:12px 14px; box-shadow:0 4px 0 rgba(91,33,182,.06);
+}
+.progress-top{display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:bold; color:var(--ink-soft)}
+.bar{height:14px; border-radius:999px; background:#faf5ff; margin-top:8px; overflow:hidden; border:2px solid #f5f3ff}
+.bar>i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#a855f7,#7c3aed); transition:width .45s ease}
+
+/* ---------- section titles ---------- */
+.sec{margin:22px 4px 10px; display:flex; align-items:center; gap:8px}
+.sec h2{font-size:17px; margin:0}
+.sec .ar{font-size:12px; color:var(--ink-soft); margin-inline-start:auto}
+
+/* ---------- unit cards ---------- */
+.cards{display:grid; gap:11px}
+.card{
+  display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+  background:var(--card); border:3px solid var(--line); border-radius:var(--radius);
+  padding:13px 14px; box-shadow:var(--shadow); cursor:pointer;
+  font-family:inherit; color:inherit; font-size:15px;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.card:active{transform:translateY(2px)}
+.card:hover{border-color:var(--green-mid)}
+.card .ico{
+  width:52px; height:52px; flex:0 0 auto; border-radius:17px; display:grid; place-items:center;
+  font-size:26px; background:var(--green-l); border:2px solid #e9d5ff;
+}
+.card .txt{flex:1 1 auto; min-width:0}
+.card .t{display:block; font-weight:bold; font-size:15.5px; line-height:1.25}
+.card .d{display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px}
+.card .go{flex:0 0 auto; font-size:20px; color:var(--green); font-weight:bold}
+.card .stars{font-size:12px; color:#c99400; margin-top:3px; letter-spacing:1px}
+.card.done{border-color:var(--green-mid); background:linear-gradient(180deg,#fff,#faf5ff)}
+.card.special .ico{background:#fff4e0; border-color:#ffe0b0}
+
+/* ---------- generic panels ---------- */
+.panel{
+  background:#fff; border:3px solid var(--line); border-radius:var(--radius);
+  padding:16px; box-shadow:var(--shadow); margin-top:12px;
+}
+.back{
+  display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid var(--line);
+  border-radius:999px; padding:7px 13px; font-size:13.5px; font-weight:bold; color:var(--green-d);
+  cursor:pointer; font-family:inherit; box-shadow:0 3px 0 rgba(91,33,182,.08); margin-bottom:4px;
+}
+h2.title{font-size:21px; margin:10px 0 2px; line-height:1.25}
+.subtitle{font-size:13px; color:var(--ink-soft)}
+.hint{font-size:12.5px; color:var(--ink-soft)}
+
+/* ---------- vocab ---------- */
+.vocab{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px}
+@media(min-width:560px){.vocab{grid-template-columns:1fr 1fr 1fr}}
+.vcard{
+  background:linear-gradient(180deg,#ffffff,#fbf7ff); border:2.5px solid #ede9fe; border-radius:16px;
+  padding:10px 11px; cursor:pointer; min-height:64px; display:flex; flex-direction:column;
+  justify-content:center; transition:transform .12s ease, background .15s ease; font-family:inherit; text-align:left;
+}
+.vcard:active{transform:scale(.98)}
+.vcard .w{font-weight:bold; font-size:14.5px; color:var(--ink)}
+.vcard .m{font-size:12.5px; color:var(--green-d); margin-top:3px; display:none}
+.vcard.open{background:#faf5ff; border-color:var(--green-mid)}
+.vcard.open .m{display:block}
+.vcard .tap{font-size:11px; color:#a894c0; margin-top:2px}
+.vcard.open .tap{display:none}
+
+/* ---------- rules ---------- */
+.rule{
+  border:2.5px dashed #ddd6fe; border-radius:16px; padding:11px 13px; margin-top:9px; background:#fdfaff;
+}
+.rule b{color:var(--green-d)}
+.rule .eg{display:block; margin-top:5px; font-size:13px; color:var(--ink-soft)}
+.rule .eg em{color:var(--green-d); font-style:normal; font-weight:bold}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(180deg,#a855f7,#7c3aed); color:#fff; font-weight:bold;
+  border:none; border-radius:18px; padding:14px 20px; font-size:16px; font-family:inherit;
+  box-shadow:0 5px 0 var(--green-d); cursor:pointer; width:100%; margin-top:14px;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 2px 0 var(--green-d)}
+.btn.alt{background:linear-gradient(180deg,#fff,#faf6ff); color:var(--green-d); border:2.5px solid var(--green-mid); box-shadow:0 4px 0 #ede9fe}
+.btn.sun{background:linear-gradient(180deg,#ffc93c,#f5a800); color:#4a3200; box-shadow:0 5px 0 #c98700}
+.btn.pink{background:linear-gradient(180deg,#ff85ae,#f2558b); box-shadow:0 5px 0 #c93a6c}
+.btn.small{width:auto; padding:10px 16px; font-size:14px; border-radius:14px; margin-top:0}
+.btn[disabled]{opacity:.5; pointer-events:none}
+
+/* ---------- quiz ---------- */
+.qtop{display:flex; align-items:center; gap:10px; font-size:13px; font-weight:bold; color:var(--ink-soft)}
+.qtop .pill{background:var(--green-l); color:var(--green-d); padding:4px 10px; border-radius:999px; border:2px solid #ddd6fe}
+.qdots{display:flex; gap:5px; margin-top:9px; flex-wrap:wrap}
+.qdots i{width:10px; height:10px; border-radius:50%; background:#f5f3ff; display:block}
+.qdots i.ok{background:var(--green)}
+.qdots i.no{background:#ffb4a2}
+.qdots i.now{background:var(--sun); transform:scale(1.25)}
+.qtext{font-size:18px; font-weight:bold; line-height:1.4; margin:14px 0 4px}
+.qhint{font-size:12.5px; color:var(--ink-soft)}
+.opts{display:grid; gap:9px; margin-top:12px}
+.opt{
+  text-align:left; background:#fff; border:2.5px solid #e9d5ff; border-radius:15px; padding:13px 14px;
+  font-size:15.5px; font-family:inherit; color:var(--ink); cursor:pointer; display:flex; gap:10px; align-items:center;
+  box-shadow:0 3px 0 rgba(42,27,61,.05);
+}
+.opt .k{
+  width:26px; height:26px; border-radius:9px; background:#faf5ff; color:var(--green-d);
+  display:grid; place-items:center; font-weight:bold; font-size:13px; flex:0 0 auto;
+}
+.opt.sel{border-color:var(--green); background:#faf5ff}
+.opt.ok{border-color:#a855f7; background:#f3e8ff}
+.opt.no{border-color:#ff8f7a; background:#fff1ee}
+.opt[disabled]{cursor:default}
+input.answer{
+  width:100%; font-family:inherit; font-size:16.5px; padding:13px 14px; border-radius:15px;
+  border:2.5px solid #e9d5ff; background:#fff; color:var(--ink); margin-top:12px;
+}
+input.answer:focus{outline:none; border-color:var(--green)}
+.words{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.chip{
+  background:#fff; border:2.5px solid #e9d5ff; border-radius:13px; padding:9px 13px; font-size:15px;
+  font-family:inherit; cursor:pointer; color:var(--ink); box-shadow:0 3px 0 rgba(42,27,61,.05);
+}
+.chip.used{opacity:.32; pointer-events:none}
+.slot{
+  min-height:56px; border:2.5px dashed #ddd6fe; border-radius:15px; background:#fdfaff;
+  padding:9px; display:flex; flex-wrap:wrap; gap:7px; align-items:flex-start; margin-top:12px;
+}
+.slot .chip{background:#faf5ff; border-color:var(--green-mid)}
+.fb{
+  margin-top:12px; border-radius:16px; padding:12px 14px; font-size:14.5px; font-weight:bold; display:none;
+}
+.fb.show{display:block; animation:pop .25s ease}
+.fb.good{background:#f3e8ff; color:#5b21b6; border:2.5px solid #d8b4fe}
+.fb.bad{background:#fff4ee; color:#a4441f; border:2.5px solid #ffd2bf}
+.fb .why{display:block; font-weight:normal; font-size:13.5px; margin-top:4px; color:var(--ink-soft)}
+@keyframes pop{from{transform:scale(.96); opacity:0} to{transform:scale(1); opacity:1}}
+
+/* ---------- results ---------- */
+.score-ring{
+  width:132px; height:132px; border-radius:50%; margin:14px auto 6px; display:grid; place-items:center;
+  background:conic-gradient(var(--green) 0deg, var(--green) var(--deg,0deg), #faf5ff var(--deg,0deg));
+  position:relative;
+}
+.score-ring:after{content:""; position:absolute; inset:11px; background:#fff; border-radius:50%}
+.score-ring b{position:relative; z-index:2; font-size:26px; color:var(--green-d)}
+.score-ring span{position:relative; z-index:2; font-size:11px; color:var(--ink-soft); display:block; text-align:center}
+
+/* ---------- writing ---------- */
+textarea{
+  width:100%; min-height:120px; border:2.5px solid #e9d5ff; border-radius:15px; padding:12px;
+  font-family:inherit; font-size:15px; line-height:1.6; resize:vertical; background:#fff; color:var(--ink);
+}
+textarea:focus{outline:none; border-color:var(--green)}
+.wc{font-size:12.5px; color:var(--ink-soft); margin-top:6px; font-weight:bold}
+.wc.good{color:var(--green-d)}
+.model{background:#faf5ff; border:2.5px solid var(--green-mid); border-radius:16px; padding:12px 14px; margin-top:11px; font-size:14.5px; display:none}
+.model.show{display:block}
+.model h4{margin:0 0 6px; font-size:13px; color:var(--green-d); text-transform:uppercase; letter-spacing:.5px}
+
+/* ---------- listening ---------- */
+.script{
+  background:#f7fbff; border:2.5px solid #cfe4f7; border-radius:16px; padding:12px 14px; font-size:14.5px;
+  margin-top:10px; display:none;
+}
+.script.show{display:block}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:linear-gradient(180deg,#fffdf6,#fff); border:4px double var(--green);
+  border-radius:18px; padding:20px 18px; text-align:center; margin-top:14px; position:relative;
+}
+.cert .top{font-size:11.5px; letter-spacing:2px; color:var(--green-d); text-transform:uppercase; font-weight:bold}
+.cert .who{font-size:24px; font-weight:bold; margin:10px 0 2px; font-family:Georgia,"Times New Roman",serif; font-style:italic}
+.cert .line{height:2px; background:linear-gradient(90deg,transparent,var(--green-mid),transparent); margin:12px 0}
+.cert .praise{font-size:16px; font-weight:bold; color:var(--ink)}
+.cert .sc{font-size:30px; font-weight:bold; color:var(--green-d); margin:8px 0}
+.cert .sig{margin-top:14px; font-size:13px; color:var(--ink-soft)}
+.cert .sig b{display:block; font-size:16px; color:var(--ink); font-style:italic; font-family:Georgia,serif}
+.cert .seal{font-size:34px; margin-top:6px}
+.name-in{width:100%; text-align:center; font-size:16px; padding:12px; border:2.5px solid #e9d5ff; border-radius:14px; font-family:inherit; margin-top:10px}
+.stars-row{font-size:26px; letter-spacing:4px; margin:6px 0}
+
+/* ---------- footer ---------- */
+.foot{text-align:center; font-size:12px; color:#8b7aa8; margin-top:26px; line-height:1.7}
+.foot b{color:var(--ink-soft)}
+
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none; padding:0}
+  .noprint{display:none !important}
+  .cert{border-width:6px; box-shadow:none; page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="rev-data1.js"></script>
+<script src="rev-data2.js"></script>
+<script src="rev-app.js"></script>
+</body>
+</html>
